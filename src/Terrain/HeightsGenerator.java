@@ -1,7 +1,5 @@
 package Terrain;
 
-import org.lwjgl.opengl.AMDInterleavedElements;
-
 import java.util.Random;
 
 public class HeightsGenerator {

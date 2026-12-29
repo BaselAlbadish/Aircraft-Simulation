@@ -33,8 +33,6 @@ public class Main {
 
         TexturedModel airplaneTexturedModel = new TexturedModel(airplaneObjectModel, airPlaneTexture);
 
-        // Airplane class suppose to load an airplane, but for now it loads a bunny
-
         Airplane airplane = new Airplane(airplaneTexturedModel, new MathVector(100, 3, 50), 0,
                 0, 0,
                 0.5f,null);

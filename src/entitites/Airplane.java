@@ -108,7 +108,6 @@ public class Airplane extends Entity {
     private  void   CalculateElementsNormalVector() {
         for (AirplaneElement Element : AirplaneElements) {
             Element.CalculateNormalVector();
-            //System.out.println(Element.NormalVector);
         }
 
     }
@@ -284,14 +283,10 @@ public class Airplane extends Entity {
 
     }
 
-
-
     //------------------------------------------------------------------------//
     // This function calculates all of the forces and moments acting on the
     // plane at any given time.
     //------------------------------------------------------------------------//
-
-
 
     private void   CalcAirplaneLoads(){
 
@@ -442,15 +437,7 @@ public class Airplane extends Entity {
             /** Mcg = r × F*/
             vtmp = AirplaneElements[i].CGPosition.copy();
             vtmp.CrossProduct(Resultant);
-/*
-            if (i == 0) {
-             //   System.out.println(Resultant);
-            }
-            else
-                vtmp.Mult(0);
-*/
 
-            //System.out.println(i + 1 + " "  + vtmp);
             Mb.Add(vtmp);
         }
         // Now add the thrust
@@ -466,8 +453,6 @@ public class Airplane extends Entity {
         this.Forces.Add(Weight);
 
         Moments.Add(Mb);
-        //System.out.println("Moment = " + Moments);
-        //System.out.println("Forces = " + Forces);
     }
     public  float  DegreesToRadians(float deg) {
 
@@ -499,18 +484,12 @@ public class Airplane extends Entity {
         MathVector pos = Velocity.copy();
         pos.Mult(dt);
 
-
-        //System.out.println("Pos = " +getPosition());
-
         increasePosition(pos.x, pos.y, pos.z);
 
         float height = super.getPosition().getY();
 
         if (height < 0)
             super.setHeight(0);
-
-
-        //System.out.println(super.getPosition());
 
         // Now handle the rotations:
         float mag;
@@ -557,16 +536,7 @@ public class Airplane extends Entity {
         (float) Math.toRadians(this.EulerAngles.y)
        );
 
-
-       //SetCameraPosition(-this.getPosition().y, this.getPosition().z, this.getPosition().x);
-
-       // MathVector vz = GetBodyZAxisVector(); // pointing up in our coordinate system
-       // MathVector vx = GetBodyXAxisVector(); // pointing forward in our coordinate system
-       // SetCameraOrientation(	-vx.y, vx.z, vx.x, -vz.y, vz.z, vz.x);
-
     }
-
-
 
     MathVector	GetBodyZAxisVector()
     {
@@ -640,35 +610,23 @@ public class Airplane extends Entity {
     }
 
     void ElevatorsUP() {
-        boolean Flaps=false;
         AirplaneElements[4].Flap = -1;
         AirplaneElements[5].Flap = -1;
-        Flaps = true;
     }
 
     void ElevatorsDown() {
-        boolean Flaps=false;
         AirplaneElements[4].Flap = 1;
         AirplaneElements[5].Flap = 1;
-        Flaps = true;
     }
     void FlapsDown() {
-        boolean Flaps=false;
         AirplaneElements[1].Flap = -1;
         AirplaneElements[2].Flap = -1;
-        Flaps = true;
     }
     void ZeroFlaps() {
-        boolean Flaps=false;
         AirplaneElements[1].Flap = 0;
         AirplaneElements[2].Flap = 0;
-        Flaps = false;
     }
     public void CheckInput() {
-        MathVector vz, vx;
-        char[] buf;
-        char[] s;
-
         ZeroRudder();
         ZeroAilerons();
         ZeroElevators();
@@ -691,29 +649,9 @@ public class Airplane extends Entity {
             RollRight();
 
         //  Increase thrust
-/*
-        System.out.println(getRotX());
-        System.out.println(getRotY());
-        System.out.println(getRotZ());
-        System.out.println("-------------");
-*/
         if (Keyboard.isKeyDown(Keyboard.KEY_A)) {
             IncThrust();
 
-/*
-            System.out.println("Mass = " + AirplaneMass);
-            System.out.println("Inertia =" + Inertia.toString());
-            System.out.println("Velocity = " + Velocity);
-            System.out.println("Velocity Body" + VelocityBody);
-            System.out.println("Angular Velocity" + AngularVelocity);
-            System.out.println("Angular Velocity" + AngularVelocity);
-            System.out.println("Forces" + Forces);
-            System.out.println("Moments" + Moments);
-            System.out.println("Rot x" + EulerAngles.x);
-            System.out.println("Rot y" + EulerAngles.y);
-            System.out.println("Rot z" + EulerAngles.z);
-            System.out.println("-------------");
-*/
 
         }
 
@@ -919,8 +857,6 @@ public class Airplane extends Entity {
         return this.Thrust;
     }
 }
-
-
 
 /**
 
